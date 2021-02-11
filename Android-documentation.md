@@ -16,46 +16,38 @@ The dynamic app config library contains activities for its user interface (the s
 
 The best way to use the library is to define a custom model (which contains the dynamic settings for the selected configuration) and a custom manager to return this model. Define these values as public variables or private variables with getters and setters:
 
-    public class ExampleAppConfigModel extends AppConfigBaseModel
-    {
+    public class ExampleAppConfigModel extends AppConfigBaseModel {
         private String name = "Production";
         private String apiUrl = "https://production.example.com/";
     
-        public String getName()
-        {
+        public String getName() {
             return name;
         }
     
-        public void setName(String name)
-        {
+        public void setName(String name) {
             this.name = name;
         }
     
-        public String getApiUrl()
-        {
+        public String getApiUrl() {
             return apiUrl;
         }
     
-        public void setApiUrl(String apiUrl)
-        {
+        public void setApiUrl(String apiUrl) {
             this.apiUrl = apiUrl;
         }
     }
 
 A model always assumes a production configuration (as in, the settings inside can be used safely for a Google Play submission build). A custom manager returning this model would look like this:
 
-    public class ExampleAppConfigManager extends AppConfigBaseManager
-    {
+    public class ExampleAppConfigManager extends AppConfigBaseManager {
         public static ExampleAppConfigManager instance = new ExampleAppConfigManager();
     
         @Override
-        public AppConfigBaseModel getBaseModelInstance()
-        {
+        public AppConfigBaseModel getBaseModelInstance() {
             return new ExampleAppConfigModel();
         }
     
-        public static ExampleAppConfigModel currentConfig()
-        {
+        public static ExampleAppConfigModel currentConfig() {
             return (ExampleAppConfigModel)instance.getCurrentConfigInstance();
         }
     }
@@ -113,30 +105,35 @@ Global settings can also be grouped using the AppConfigModelCategory annotation.
 
 If you're using additional developer tools (like a logging utility), it's now possible to integrate them with the app config library by making them accessible from the selection menu. Create a new class, implementing the AppConfigPlugin interface like this:
 
-    public class ExampleAppConfigPlugin implements AppConfigPlugin
-    {
+    public class ExampleAppConfigPlugin implements AppConfigPlugin {
         @Override
-        public String displayName()
-        {
+        public String displayName() {
             return "Example plugin"; // The name of the plugin
         }
 
         @Override
-        public String displayValue()
-        {
+        public String displayValue() {
             return null; // Optional: add a plugin value, shown next to the plugin name
         }
 
         @Override
-        public boolean canInteract()
-        {
+        public boolean canInteract() {
             return true; // Return true if the plugin item should be tappable
         }
 
         @Override
-        public void interact(Activity fromActivity)
-        {
+        public boolean canEdit() {
+            return false; // Return true if the plugin supports an edit action with a long press
+        }
+
+        @Override
+        public void interact(Activity fromActivity) {
             fromActivity.startActivity(new Intent(fromActivity, ExamplePluginActivity.class));
+        }
+
+        @Override
+        public void edit(Activity fromActivity) {
+            // Called when long pressing on the plugin to start a new edit activity for example
         }
     }
 
