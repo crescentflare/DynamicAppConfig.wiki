@@ -104,10 +104,18 @@ If you're using additional developer tools (like a logging utility), it's now po
             return nil // Optional: add a plugin value, shown next to the plugin name
         }
     
+        func canEdit() -> Bool {
+            return false // Return true if the plugin allows an edit action by swiping the plugin cell
+        }
+
         func interact(fromViewController: UIViewController) {
             fromViewController.navigationController?.pushViewController(ExamplePluginViewController(), animated: true)
         }
-    
+
+        func edit(fromViewController: UIViewController) {
+            // If the plugin supports an edit action, a new view controller could be launched here for example
+        }
+
     }
 
 When the plugin is ready, it needs to be added to the app config manager, for example:
